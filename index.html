@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1–B2 English — Money, Money, Money</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: #14141e;
+            --accent: #7b68ee;
+            --accent2: #a99fff;
+            --text: #e8e8e8;
+            --muted: #888;
+            --highlight: #1a1830;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Georgia', serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+        .hero {
+            background: linear-gradient(135deg, #0d0a1a 0%, #0a0a0f 50%, #0a0d1a 100%);
+            padding: 55px 20px 45px;
+            text-align: center;
+            border-bottom: 1px solid #1e1e2e;
+        }
+        .hero-meta { color: var(--muted); font-family: sans-serif; font-size: 0.85em; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+        .hero h1 { font-size: 2.6em; color: var(--accent2); margin-bottom: 6px; }
+        .hero .subtitle { color: var(--muted); font-size: 1em; font-family: sans-serif; }
+        .level-badge { display: inline-block; background: var(--accent); color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 0.8em; font-family: sans-serif; font-weight: bold; margin-top: 16px; letter-spacing: 1px; }
+
+        .container { max-width: 920px; margin: 0 auto; padding: 30px 20px; }
+
+        .tabs { display: flex; gap: 6px; margin-bottom: 32px; flex-wrap: wrap; }
+        .tab { padding: 9px 18px; border-radius: 24px; border: 1px solid #2e2e3e; cursor: pointer; font-family: sans-serif; font-size: 0.9em; background: transparent; color: var(--muted); transition: all 0.2s; }
+        .tab:hover { border-color: var(--accent); color: var(--accent2); }
+        .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: bold; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .section-title { font-size: 1.3em; color: var(--accent2); border-bottom: 1px solid #1e1e2e; padding-bottom: 10px; margin-bottom: 24px; font-family: sans-serif; font-weight: normal; letter-spacing: 0.5px; }
+
+        .info-box { background: #111120; border-left: 3px solid var(--accent); padding: 18px 20px; border-radius: 0 8px 8px 0; margin-bottom: 24px; font-family: sans-serif; font-size: 0.9em; }
+        .info-box a { color: var(--accent2); }
+
+        /* PHRASE CARDS */
+        .phrase-card { background: var(--card); border-radius: 10px; padding: 22px; margin-bottom: 16px; border: 1px solid #1e1e2e; }
+        .phrase-en { font-size: 1.15em; color: var(--accent2); font-style: italic; margin-bottom: 6px; }
+        .phrase-ru { color: #aaa; font-family: sans-serif; font-size: 0.88em; margin-bottom: 12px; }
+        .phrase-explanation { font-family: sans-serif; font-size: 0.9em; color: #ccc; line-height: 1.6; }
+        .phrase-sub { color: var(--muted); font-style: italic; font-size: 0.88em; margin-top: 8px; }
+        .tag { display: inline-block; padding: 2px 9px; border-radius: 4px; font-size: 0.72em; font-family: sans-serif; margin-right: 4px; margin-bottom: 8px; font-weight: bold; letter-spacing: 0.5px; }
+        .tag-idiom    { background: #1e102e; color: #c9a0e0; }
+        .tag-grammar  { background: #0e1e30; color: #8ac8e8; }
+        .tag-vocab    { background: #0e2e1e; color: #8ac8a0; }
+        .tag-modal    { background: #1e1a08; color: #e0c870; }
+        .tag-cond     { background: #1e0e1e; color: #e08ac8; }
+
+        /* VOCAB */
+        .click-hint { color: var(--muted); font-size: 0.8em; font-family: sans-serif; text-align: center; margin-bottom: 22px; background: #111120; padding: 10px; border-radius: 6px; }
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
+        .vocab-card { background: var(--card); border-radius: 10px; padding: 18px 18px 16px; cursor: pointer; border: 1px solid #1e1e2e; transition: all 0.2s; position: relative; }
+        .vocab-card:hover { border-color: #3e3e5e; transform: translateY(-1px); }
+        .vocab-card.studied { border-color: var(--accent); }
+        .vocab-type { font-size: 0.7em; color: #445; font-family: sans-serif; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+        .vocab-word { font-size: 1.25em; font-weight: bold; color: var(--accent2); }
+        .vocab-phonetic { color: var(--muted); font-size: 0.82em; font-family: sans-serif; margin: 3px 0; }
+        .vocab-translation { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #1e1e2e; font-family: sans-serif; font-size: 0.88em; }
+        .vocab-translation.visible { display: block; }
+        .vocab-translation .ru { color: var(--accent2); font-weight: bold; margin-bottom: 6px; }
+        .vocab-translation .example { color: var(--muted); font-style: italic; font-size: 0.9em; line-height: 1.5; }
+        .study-btn { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #2e2e4e; background: transparent; cursor: pointer; color: #445; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; line-height: 1; }
+        .study-btn:hover { border-color: var(--accent); color: var(--accent2); }
+        .study-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+
+        /* GRAMMAR */
+        .grammar-card { background: var(--card); border-radius: 10px; padding: 26px; margin-bottom: 22px; border: 1px solid #1e1e2e; }
+        .grammar-title { color: var(--accent2); font-size: 1.05em; margin-bottom: 10px; font-family: sans-serif; }
+        .grammar-desc { font-family: sans-serif; font-size: 0.88em; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+        .grammar-formula { background: #0e0e1a; border: 1px solid #2a2850; padding: 12px 16px; border-radius: 6px; font-family: 'Courier New', monospace; color: var(--accent2); margin: 14px 0; font-size: 0.92em; }
+        .grammar-example { background: #0a0a14; padding: 12px 16px; border-radius: 6px; margin: 8px 0; border-left: 3px solid #2e2e4e; }
+        .grammar-example .en { color: var(--text); font-size: 0.95em; }
+        .grammar-example .ru { color: var(--muted); font-size: 0.85em; margin-top: 4px; font-family: sans-serif; }
+        .tip-box { background: #0e1020; padding: 14px 16px; border-radius: 6px; font-family: sans-serif; font-size: 0.85em; margin-top: 14px; border: 1px solid #1e2040; }
+
+        /* LYRICS */
+        .lyrics-wrap { background: var(--card); border-radius: 12px; padding: 32px 36px; border: 1px solid #1e1e2e; font-size: 1.05em; line-height: 2.1; }
+        .verse { margin-bottom: 28px; }
+        .verse-label { font-family: sans-serif; font-size: 0.7em; text-transform: uppercase; letter-spacing: 2px; color: #333; margin-bottom: 8px; }
+        .line { color: var(--text); }
+        .line-bg { color: #444; font-style: italic; font-size: 0.92em; padding-left: 20px; }
+
+        .lw { color: var(--accent2); border-bottom: 1px dashed #7b68ee55; cursor: pointer; transition: color 0.15s; }
+        .lw:hover { color: #fff; border-bottom-color: var(--accent); }
+
+        .tooltip {
+            position: fixed;
+            background: #1a1a2e;
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 14px 18px;
+            max-width: 290px;
+            z-index: 500;
+            pointer-events: none;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+            display: none;
+        }
+        .tooltip.show { display: block; }
+        .tt-word { color: var(--accent2); font-size: 1.1em; font-weight: bold; }
+        .tt-phonetic { color: #556; font-family: sans-serif; font-size: 0.8em; margin: 2px 0 8px; }
+        .tt-ru { color: #b0a0ff; font-family: sans-serif; font-size: 0.9em; line-height: 1.4; }
+        .tt-add { display: block; margin-top: 10px; font-family: sans-serif; font-size: 0.78em; color: #445; pointer-events: all; cursor: pointer; }
+        .tt-add:hover { color: var(--accent2); }
+
+        /* STUDY PANEL */
+        .study-panel { position: fixed; bottom: 0; left: 0; right: 0; background: #0e0e1a; border-top: 2px solid var(--accent); padding: 14px 24px; display: none; z-index: 100; align-items: center; gap: 16px; }
+        .study-panel.visible { display: flex; }
+        .study-count { color: var(--accent2); font-family: sans-serif; font-weight: bold; font-size: 1.05em; }
+        .start-btn { background: var(--accent); color: #fff; border: none; padding: 10px 22px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: sans-serif; font-size: 0.95em; transition: opacity 0.2s; }
+        .start-btn:hover { opacity: 0.85; }
+        .clear-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; margin-left: auto; font-family: sans-serif; font-size: 0.85em; }
+        .clear-btn:hover { color: #f66; }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 200; align-items: center; justify-content: center; }
+        .modal.visible { display: flex; }
+        .flashcard { background: #14141e; border-radius: 16px; padding: 40px 36px; text-align: center; max-width: 500px; width: 92%; border: 1px solid #2e2e4e; }
+        .fc-progress-text { color: var(--muted); font-size: 0.82em; font-family: sans-serif; margin-bottom: 6px; }
+        .fc-progress-wrap { background: #2e2e4e; border-radius: 4px; height: 3px; margin-bottom: 30px; }
+        .fc-progress-bar { background: var(--accent); height: 100%; border-radius: 4px; transition: width 0.3s; }
+        .fc-word { font-size: 2.4em; color: var(--accent2); margin-bottom: 8px; }
+        .fc-phonetic { color: var(--muted); font-family: sans-serif; font-size: 0.9em; margin-bottom: 20px; }
+        .fc-translation { display: none; font-size: 1.4em; color: var(--accent2); font-family: sans-serif; margin: 18px 0 6px; }
+        .fc-translation.show { display: block; }
+        .fc-example { display: none; color: var(--muted); font-style: italic; font-size: 0.88em; font-family: sans-serif; line-height: 1.5; }
+        .fc-example.show { display: block; }
+        .fc-btns { display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+        .fc-btn { padding: 10px 18px; border-radius: 8px; border: 1px solid #2e2e4e; cursor: pointer; font-family: sans-serif; font-size: 0.88em; transition: opacity 0.2s; }
+        .fc-btn:hover { opacity: 0.8; }
+        .fc-reveal { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: bold; }
+        .fc-know  { background: #0f2a0f; color: #6f6; border-color: #2a4a2a; }
+        .fc-later { background: #2a0f1a; color: #f79; border-color: #4a1a2a; }
+        .fc-close { background: transparent; color: var(--muted); }
+        .fc-done { text-align: center; padding: 20px 0; }
+        .fc-done .big { font-size: 3em; margin-bottom: 10px; }
+        .fc-done p { font-family: sans-serif; color: var(--muted); }
+
+        .spacer { height: 80px; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-meta">♪ English Lesson · Level B1–B2</div>
+    <h1>Money, Money, Money</h1>
+    <div class="subtitle">ABBA · 1976 · Album "Arrival"</div>
+    <div class="level-badge">B1–B2 Intermediate</div>
+</div>
+
+<div class="container">
+
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('lyrics', this)">Текст песни</button>
+        <button class="tab" onclick="showTab('phrases', this)">Фразы и разбор</button>
+        <button class="tab" onclick="showTab('vocab', this)">Словарь</button>
+        <button class="tab" onclick="showTab('grammar', this)">Грамматика</button>
+    </div>
+
+    <!-- ===== LYRICS ===== -->
+    <div id="tab-lyrics" class="tab-content active">
+
+        <div id="lyricsPasteArea">
+            <div class="info-box" style="margin-bottom:20px">
+                Вставьте текст песни ниже — слова из словаря подсветятся автоматически. Нажмите на <span style="color:var(--accent2)">фиолетовое слово</span> — увидите перевод.
+            </div>
+            <textarea id="lyricsPaste" placeholder="Вставьте сюда текст песни Money, Money, Money..." style="width:100%;height:220px;background:#0e0e1a;border:1px solid #2e2e4e;border-radius:8px;color:#e8e8e8;font-family:Georgia,serif;font-size:1em;padding:16px;resize:vertical;outline:none;line-height:1.8;"></textarea>
+            <button onclick="applyLyrics()" style="margin-top:12px;background:var(--accent);color:#fff;border:none;padding:11px 24px;border-radius:8px;cursor:pointer;font-weight:bold;font-family:sans-serif;font-size:0.95em;">Применить →</button>
+        </div>
+
+        <div class="lyrics-wrap" id="lyricsWrap" style="display:none"></div>
+
+    </div>
+
+    <!-- ===== PHRASES ===== -->
+    <div id="tab-phrases" class="tab-content">
+
+        <div class="info-box">
+            <strong style="color:var(--accent2)">Как работать с уроком:</strong> Слушайте песню на Spotify или YouTube, пока изучаете разбор ниже. Песня написана от лица женщины, которая мечтает о богатстве — это важно для понимания грамматики.
+        </div>
+
+        <div class="section-title">Ключевые фразы и конструкции</div>
+
+        <div class="phrase-card">
+            <span class="tag tag-cond">Second Conditional</span>
+            <span class="tag tag-grammar">Ключевая грамматика</span>
+            <div class="phrase-en">"If I had a little money..."</div>
+            <div class="phrase-ru">Если бы у меня было немного денег...</div>
+            <div class="phrase-explanation">
+                Главная грамматическая конструкция всей песни — <strong>Second Conditional</strong>. Описывает воображаемую ситуацию в настоящем или будущем. В реальности у неё нет денег — отсюда мечта. После <em>if</em> всегда Past Simple, а не Present.
+                <div class="phrase-sub">"If I had a car, I would drive to the sea." — Если бы у меня была машина, я бы поехала к морю.</div>
+            </div>
+        </div>
+
+        <div class="phrase-card">
+            <span class="tag tag-idiom">Идиома</span>
+            <div class="phrase-en">"It's a rich man's world"</div>
+            <div class="phrase-ru">Это мир богатых людей</div>
+            <div class="phrase-explanation">
+                <strong>Possessive genitive</strong> — притяжательный падеж: <em>a rich man's world</em> = мир, принадлежащий богатому человеку. Фраза стала устойчивым выражением в английском: означает, что в жизни всё решают деньги и власть имущих.
+                <div class="phrase-sub">"It's a dog-eat-dog world." — Это жестокий мир (где каждый за себя).</div>
+            </div>
+        </div>
+
+        <div class="phrase-card">
+            <span class="tag tag-grammar">Ain't — разговорная форма</span>
+            <div class="phrase-en">"Ain't it sad"</div>
+            <div class="phrase-ru">Разве это не грустно</div>
+            <div class="phrase-explanation">
+                <em>Ain't</em> — неформальное сокращение, которое заменяет <em>am not / is not / are not / have not / has not</em>. В формальном английском не используется, но очень распространено в поп-музыке и разговорной речи.
+                <div class="phrase-sub">"Ain't that the truth!" — Это чистая правда! &nbsp;|&nbsp; "I ain't got time." — У меня нет времени.</div>
+            </div>
+        </div>
+
+        <div class="phrase-card">
+            <span class="tag tag-modal">Modal — could</span>
+            <div class="phrase-en">"All the things I could do"</div>
+            <div class="phrase-ru">Всё то, что я могла бы сделать</div>
+            <div class="phrase-explanation">
+                <em>Could</em> здесь — модальный глагол гипотетической возможности (в рамках Second Conditional). Это не прошедшее время, а воображаемое настоящее. "Things I could do" — относительное придаточное без союза (zero relative clause).
+                <div class="phrase-sub">"Think of all the places we could visit!" — Подумай обо всех местах, которые мы могли бы посетить!</div>
+            </div>
+        </div>
+
+        <div class="phrase-card">
+            <span class="tag tag-vocab">Phrasal verb</span>
+            <div class="phrase-en">"Leave it all behind"</div>
+            <div class="phrase-ru">Оставить всё это позади / бросить всё</div>
+            <div class="phrase-explanation">
+                <strong>Leave behind</strong> — фразовый глагол: оставить позади, забыть о чём-то, начать новую жизнь. <em>It all</em> = местоимение + all (усилитель) — разговорная конструкция.
+                <div class="phrase-sub">"She left her old life behind and moved to Paris." — Она оставила прошлую жизнь позади и переехала в Париж.</div>
+            </div>
+        </div>
+
+        <div class="phrase-card">
+            <span class="tag tag-vocab">Phrasal verb</span>
+            <div class="phrase-en">"He'd take good care of me"</div>
+            <div class="phrase-ru">Он бы хорошо заботился обо мне</div>
+            <div class="phrase-explanation">
+                <strong>Take care of</strong> — заботиться о ком-то / чём-то. <em>He'd</em> = He would — сокращение в условном наклонении. <em>Good</em> здесь усиливает глагол (наречная функция): не просто "care", а "good care".
+                <div class="phrase-sub">"Could you take care of the dog while I'm away?" — Ты мог бы присмотреть за собакой, пока меня не будет?</div>
+            </div>
+        </div>
+
+        <div class="phrase-card">
+            <span class="tag tag-grammar">Повтор / риторика</span>
+            <div class="phrase-en">"Money, money, money"</div>
+            <div class="phrase-ru">Деньги, деньги, деньги</div>
+            <div class="phrase-explanation">
+                <strong>Rule of three</strong> (правило трёх) — риторический приём: троекратное повторение усиливает эффект. В поэзии и музыке этот приём создаёт ритм и подчёркивает навязчивость идеи. Само название показывает одержимость темой.
+                <div class="phrase-sub">Другие примеры: "Stop, stop, stop!" / "I came, I saw, I conquered."</div>
+            </div>
+        </div>
+
+        <div class="phrase-card">
+            <span class="tag tag-vocab">Идиома</span>
+            <div class="phrase-en">"Work all night, work all day"</div>
+            <div class="phrase-ru">Работать всю ночь, работать весь день</div>
+            <div class="phrase-explanation">
+                <em>All night / all day</em> — устойчивые сочетания, означающие "без остановки". Обратите внимание на порядок: сначала ночь, потом день — это создаёт ощущение бесконечной работы. <em>All</em> + временной промежуток = всё [время] целиком.
+                <div class="phrase-sub">"She talked all evening." — Она говорила весь вечер. / "He waited all week." — Он ждал всю неделю.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== VOCABULARY ===== -->
+    <div id="tab-vocab" class="tab-content">
+        <div class="click-hint">Нажмите на карточку — увидите перевод и пример · Нажмите <strong>+</strong> — добавите слово в изучение</div>
+        <div class="section-title">Словарь из песни</div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+
+    <!-- ===== GRAMMAR ===== -->
+    <div id="tab-grammar" class="tab-content">
+
+        <div class="section-title">Грамматика в песне</div>
+
+        <div class="grammar-card">
+            <div class="grammar-title">1. Second Conditional — нереальные условия в настоящем</div>
+            <div class="grammar-desc">Вся песня построена на этой конструкции. Певица не богата — она мечтает о том, чего нет. Second Conditional выражает гипотетическую, воображаемую ситуацию в настоящем или будущем.</div>
+            <div class="grammar-formula">If + Past Simple, &nbsp; would / could / might + V (base form)</div>
+            <div class="grammar-example" style="border-left-color: var(--accent)">
+                <div class="en">"If I had a little money, I'd go to a fancy place..." <em style="color:#445; font-size:0.85em">— из песни</em></div>
+                <div class="ru">Если бы у меня было немного денег, я бы пошла в шикарное место... (денег нет — это мечта)</div>
+            </div>
+            <div class="grammar-example" style="border-left-color: var(--accent)">
+                <div class="en">"If I had a wealthy man..." <em style="color:#445; font-size:0.85em">— из песни</em></div>
+                <div class="ru">Если бы у меня был состоятельный мужчина... (его нет — гипотеза)</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">If I won the lottery, I would travel the world.</div>
+                <div class="ru">Если бы я выиграла в лотерею, я бы объездила весь мир.</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">If she knew the answer, she wouldn't ask.</div>
+                <div class="ru">Если бы она знала ответ, она бы не спрашивала.</div>
+            </div>
+            <div class="tip-box">
+                <strong style="color:var(--accent2)">Не путайте с First Conditional:</strong><br>
+                <span style="color:var(--accent2)">First:</span> <em>If I have money, I will go</em> — реальная возможность в будущем<br>
+                <span style="color:var(--accent2)">Second:</span> <em>If I had money, I would go</em> — воображаемая, нереальная ситуация
+            </div>
+        </div>
+
+        <div class="grammar-card">
+            <div class="grammar-title">2. "Ain't" — неформальные сокращения в английском</div>
+            <div class="grammar-desc">В поп-музыке и разговорной речи часто встречаются формы, которых нет в учебниках. <em>Ain't</em> — самое распространённое "нестандартное" сокращение.</div>
+            <div class="grammar-formula">ain't = am not / is not / are not / have not / has not</div>
+            <div class="grammar-example" style="border-left-color: var(--accent)">
+                <div class="en">"Ain't it sad" <em style="color:#445; font-size:0.85em">— из песни</em></div>
+                <div class="ru">= Isn't it sad? — Разве это не грустно?</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">"I ain't got no money." (двойное отрицание — разговорный стиль)</div>
+                <div class="ru">= I don't have any money. — У меня нет денег.</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">"This ain't over." (из речи, кино, музыки)</div>
+                <div class="ru">= This isn't over. — Это ещё не конец.</div>
+            </div>
+            <div class="tip-box">
+                <strong style="color:var(--accent2)">B2 Tip:</strong> <em>Ain't</em> не используйте в формальном письме или на экзаменах. Но вы должны понимать его в текстах песен, фильмах и разговорах с носителями.
+            </div>
+        </div>
+
+        <div class="grammar-card">
+            <div class="grammar-title">3. Modal "could" — гипотетическая возможность</div>
+            <div class="grammar-desc"><em>Could</em> в контексте Second Conditional выражает не прошлое, а воображаемую возможность в настоящем. Это важное отличие от его значения "мог (в прошлом)".</div>
+            <div class="grammar-formula">could + V (base) = воображаемая возможность (в паре с If + Past)</div>
+            <div class="grammar-example" style="border-left-color: var(--accent)">
+                <div class="en">"All the things I could do, if I had a little money..." <em style="color:#445; font-size:0.85em">— из песни</em></div>
+                <div class="ru">Всё то, что я могла бы сделать, будь у меня немного денег...</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">If I spoke French, I could work in Paris.</div>
+                <div class="ru">Если бы я говорила по-французски, я могла бы работать в Париже.</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">She could be a great singer if she practised more.</div>
+                <div class="ru">Она могла бы стать отличной певицей, если бы больше занималась.</div>
+            </div>
+            <div class="tip-box">
+                <strong style="color:var(--accent2)">could vs would:</strong><br>
+                <span style="color:var(--accent2)">would</span> — то, что вы сделали бы (намерение)<br>
+                <span style="color:var(--accent2)">could</span> — то, что стало бы возможным (возможность)
+            </div>
+        </div>
+
+        <div class="grammar-card">
+            <div class="grammar-title">4. Possessive Genitive — притяжательный падеж</div>
+            <div class="grammar-desc">Конструкция <em>'s</em> показывает принадлежность. В песне фраза <em>a rich man's world</em> — хрестоматийный пример. Это одна из ключевых структур английского языка.</div>
+            <div class="grammar-formula">noun + 's + noun &nbsp;&nbsp;→&nbsp;&nbsp; [чья-то] вещь / мир / место</div>
+            <div class="grammar-example" style="border-left-color: var(--accent)">
+                <div class="en">"It's a rich man's world." <em style="color:#445; font-size:0.85em">— из песни</em></div>
+                <div class="ru">Это мир богатых (людей). — мир, принадлежащий богатым</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">The artist's song became a global hit.</div>
+                <div class="ru">Песня артиста стала мировым хитом.</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">Women's rights. / Children's education. / Today's news.</div>
+                <div class="ru">Права женщин. / Образование детей. / Сегодняшние новости.</div>
+            </div>
+        </div>
+
+        <div class="grammar-card">
+            <div class="grammar-title">5. Phrasal Verbs — фразовые глаголы из песни</div>
+            <div class="grammar-desc">В песне несколько важных phrasal verbs. У каждого значение отличается от исходного глагола — их нужно учить как единое целое.</div>
+            <div class="grammar-formula">Verb + Particle = новое значение</div>
+            <div class="grammar-example" style="border-left-color: var(--accent)">
+                <div class="en">leave <strong>behind</strong> → оставить позади, бросить</div>
+                <div class="ru">"Leave it all behind" = бросить всё и начать новую жизнь</div>
+            </div>
+            <div class="grammar-example" style="border-left-color: var(--accent)">
+                <div class="en">take care <strong>of</strong> → заботиться о ком-то</div>
+                <div class="ru">"He'd take good care of me" = он бы хорошо заботился обо мне</div>
+            </div>
+            <div class="grammar-example">
+                <div class="en">I can't afford to give <strong>up</strong> now. / She took <strong>on</strong> too much work.</div>
+                <div class="ru">give up = сдаться / take on = взять на себя (ещё фразовые глаголы уровня B2)</div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Study Panel -->
+<div class="study-panel" id="studyPanel">
+    <span class="study-count">📚 <span id="studyCount">0</span> слов выбрано</span>
+    <button class="start-btn" onclick="startStudy()">Начать изучение →</button>
+    <button class="clear-btn" onclick="clearStudy()">Очистить</button>
+</div>
+
+<!-- Flashcard Modal -->
+<div class="modal" id="flashcardModal">
+    <div class="flashcard" id="flashcardInner">
+        <div class="fc-progress-text" id="progressText"></div>
+        <div class="fc-progress-wrap"><div class="fc-progress-bar" id="progressBar"></div></div>
+        <div class="fc-word" id="fcWord"></div>
+        <div class="fc-phonetic" id="fcPhonetic"></div>
+        <div class="fc-translation" id="fcTranslation"></div>
+        <div class="fc-example" id="fcExample"></div>
+        <div class="fc-btns">
+            <button class="fc-btn fc-reveal" id="btnReveal" onclick="revealCard()">Показать перевод</button>
+            <button class="fc-btn fc-know"  id="btnKnow"   onclick="markKnown()" style="display:none">Знаю ✓</button>
+            <button class="fc-btn fc-later" id="btnLater"  onclick="markLater()" style="display:none">Ещё раз ✗</button>
+        </div>
+        <div style="margin-top:18px"><button class="fc-btn fc-close" onclick="closeModal()">✕ Закрыть</button></div>
+    </div>
+</div>
+
+<div class="spacer"></div>
+
+<script>
+// ── VOCABULARY ──────────────────────────────────────────────────────────────
+const vocab = [
+    { word:'toil',          phonetic:'/tɔɪl/',           type:'noun / verb',      ru:'тяжкий труд; изнурительно трудиться',                        example:'"She toiled all day but still couldn\'t pay her bills." — Она работала весь день, но всё равно не могла оплатить счета.' },
+    { word:'wealthy',       phonetic:'/ˈwelθi/',          type:'adjective',        ru:'богатый, состоятельный (более формально, чем rich)',          example:'"She dreamed of marrying a wealthy man." — Она мечтала выйти замуж за состоятельного мужчину.' },
+    { word:'fortune',       phonetic:'/ˈfɔːrtʃən/',       type:'noun',             ru:'состояние, богатство; судьба, удача',                         example:'"He made a fortune in real estate." — Он сколотил состояние на недвижимости.' },
+    { word:'gamble',        phonetic:'/ˈɡæmbl/',          type:'noun / verb',      ru:'азартная игра; рисковать, играть в азартные игры',           example:'"She gambled everything on one last chance." — Она поставила всё на последний шанс.' },
+    { word:'spare',         phonetic:'/speər/',           type:'verb / adjective', ru:'уделять, давать; лишний, запасной',                           example:'"Could you spare a few minutes?" — Не могли бы вы уделить несколько минут?' },
+    { word:'sunshine',      phonetic:'/ˈsʌnʃaɪn/',        type:'noun',             ru:'солнечный свет; счастье, радость (образно)',                  example:'"She brought sunshine into everyone\'s life." — Она вносила радость в жизнь каждого.' },
+    { word:'afford',        phonetic:'/əˈfɔːrd/',         type:'verb',             ru:'позволить себе (финансово или по времени)',                   example:'"I can\'t afford to buy a new car right now." — Я не могу позволить себе купить новую машину сейчас.' },
+    { word:'fair',          phonetic:'/feər/',            type:'adjective',        ru:'справедливый, честный; светловолосый; ярмарка (n)',           example:'"Life isn\'t always fair, but we keep going." — Жизнь не всегда справедлива, но мы продолжаем.' },
+    { word:'humble',        phonetic:'/ˈhʌmbl/',          type:'adjective',        ru:'скромный, простой; смиренный',                               example:'"Despite her success, she remained humble." — Несмотря на успех, она оставалась скромной.' },
+    { word:'dull',          phonetic:'/dʌl/',             type:'adjective',        ru:'скучный, серый, унылый; тупой (о боли или лезвии)',          example:'"A dull life with no money and no excitement." — Серая жизнь без денег и без ярких событий.' },
+    { word:'bills',         phonetic:'/bɪlz/',            type:'noun (plural)',    ru:'счета к оплате; банкноты (в США)',                           example:'"Paying the bills at the end of the month is always stressful." — Оплачивать счета в конце месяца всегда стрессово.' },
+    { word:'gentleman',     phonetic:'/ˈdʒentlmən/',      type:'noun',             ru:'джентльмен; воспитанный, порядочный мужчина',                example:'"He was a true gentleman — kind, generous and polite." — Он был настоящим джентльменом — добрым, щедрым и вежливым.' },
+    { word:'bright',        phonetic:'/braɪt/',           type:'adjective',        ru:'яркий (свет, цвет); умный; оптимистичный',                   example:'"She had a bright future ahead of her." — Впереди её ждало блестящее будущее.' },
+    { word:'ain\'t',        phonetic:'/eɪnt/',            type:'contraction',      ru:'разговорная форма: am not / is not / are not / have not',    example:'"Ain\'t it funny how money changes everything?" — Разве не смешно, как деньги всё меняют?' },
+    { word:'winner',        phonetic:'/ˈwɪnər/',          type:'noun',             ru:'победитель; (разг.) что-то отличное, успешное',              example:'"In a rich man\'s world, only the winner takes it all." — В мире богатых побеждает сильнейший.' },
+    { word:'fancy',         phonetic:'/ˈfænsi/',          type:'adjective / verb', ru:'шикарный, роскошный; хотеть, мечтать о (BrE)',              example:'"She always dreamed of staying in a fancy hotel." — Она всегда мечтала остановиться в шикарном отеле.' },
+];
+
+// ── LYRICS WORD DICTIONARY ──────────────────────────────────────────────────
+const lyricsWords = {
+    'toil':          { phonetic:'/tɔɪl/',           ru:'тяжкий труд; изнурительно трудиться' },
+    'wealthy':       { phonetic:'/ˈwelθi/',          ru:'богатый, состоятельный' },
+    'fortune':       { phonetic:'/ˈfɔːrtʃən/',       ru:'состояние, богатство; судьба' },
+    'gamble':        { phonetic:'/ˈɡæmbl/',          ru:'играть в азартные игры; рисковать' },
+    'spare':         { phonetic:'/speər/',           ru:'уделять; лишний, запасной' },
+    'sunshine':      { phonetic:'/ˈsʌnʃaɪn/',        ru:'солнечный свет; счастье, радость' },
+    'afford':        { phonetic:'/əˈfɔːrd/',         ru:'позволить себе (финансово)' },
+    'fair':          { phonetic:'/feər/',            ru:'справедливый; светловолосый' },
+    'humble':        { phonetic:'/ˈhʌmbl/',          ru:'скромный, простой' },
+    'dull':          { phonetic:'/dʌl/',             ru:'скучный, серый, унылый' },
+    'bills':         { phonetic:'/bɪlz/',            ru:'счета к оплате' },
+    'gentleman':     { phonetic:'/ˈdʒentlmən/',      ru:'джентльмен, воспитанный мужчина' },
+    'bright':        { phonetic:'/braɪt/',           ru:'яркий; умный; оптимистичный' },
+    'winner':        { phonetic:'/ˈwɪnər/',          ru:'победитель' },
+    'fancy':         { phonetic:'/ˈfænsi/',          ru:'шикарный, роскошный (adj) / хотеть (v)' },
+    'sunny':         { phonetic:'/ˈsʌni/',           ru:'солнечный; радостный' },
+    'funny':         { phonetic:'/ˈfʌni/',           ru:'странный, необычный; смешной' },
+    'sad':           { phonetic:'/sæd/',             ru:'грустный, печальный' },
+    'rich':          { phonetic:'/rɪtʃ/',            ru:'богатый; насыщенный (о еде, цвете)' },
+    'world':         { phonetic:'/wɜːrld/',          ru:'мир; свет; сфера жизни' },
+    'care':          { phonetic:'/keər/',            ru:'забота; take care of = заботиться о' },
+    'dream':         { phonetic:'/driːm/',           ru:'мечта; мечтать; сниться' },
+    'gold':          { phonetic:'/ɡoʊld/',           ru:'золото; золотой (цвет и метафора)' },
+    'soul':          { phonetic:'/soʊl/',            ru:'душа' },
+    'night':         { phonetic:'/naɪt/',            ru:'ночь; all night = всю ночь' },
+    'pay':           { phonetic:'/peɪ/',             ru:'платить; оплата, зарплата' },
+    'man':           { phonetic:'/mæn/',             ru:'мужчина; человек' },
+    'money':         { phonetic:'/ˈmʌni/',           ru:'деньги — самое важное слово в песне!' },
+    'always':        { phonetic:'/ˈɔːlweɪz/',        ru:'всегда' },
+    'leave':         { phonetic:'/liːv/',            ru:'уходить; оставлять; leave behind = бросить всё' },
+    'behind':        { phonetic:'/bɪˈhaɪnd/',        ru:'позади; leave behind = оставить позади' },
+};
+
+// ── STATE ───────────────────────────────────────────────────────────────────
+let selected = new Set();
+let queue = [];
+let idx = 0;
+
+// ── VOCAB RENDER ─────────────────────────────────────────────────────────────
+function renderVocab() {
+    document.getElementById('vocabGrid').innerHTML = vocab.map((v, i) => `
+        <div class="vocab-card ${selected.has(i) ? 'studied' : ''}" onclick="toggleCard(${i})" id="vc${i}">
+            <button class="study-btn ${selected.has(i) ? 'active' : ''}" onclick="toggleSelect(event,${i})">+</button>
+            <div class="vocab-type">${v.type}</div>
+            <div class="vocab-word">${v.word}</div>
+            <div class="vocab-phonetic">${v.phonetic}</div>
+            <div class="vocab-translation" id="vt${i}">
+                <div class="ru">${v.ru}</div>
+                <div class="example">${v.example}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function toggleCard(i) {
+    document.getElementById('vt' + i).classList.toggle('visible');
+}
+
+function toggleSelect(e, i) {
+    e.stopPropagation();
+    selected.has(i) ? selected.delete(i) : selected.add(i);
+    renderVocab();
+    updatePanel();
+}
+
+function updatePanel() {
+    document.getElementById('studyCount').textContent = selected.size;
+    document.getElementById('studyPanel').classList.toggle('visible', selected.size > 0);
+}
+
+function clearStudy() {
+    selected.clear();
+    renderVocab();
+    updatePanel();
+}
+
+// ── FLASHCARDS ───────────────────────────────────────────────────────────────
+function startStudy() {
+    queue = Array.from(selected).map(i => vocab[i]);
+    if (!queue.length) return;
+    idx = 0;
+    document.getElementById('flashcardModal').classList.add('visible');
+    showCard();
+}
+
+function showCard() {
+    const c = queue[idx];
+    const total = queue.length;
+    document.getElementById('progressText').textContent = `${idx + 1} / ${total}`;
+    document.getElementById('progressBar').style.width = `${((idx + 1) / total) * 100}%`;
+    document.getElementById('fcWord').textContent = c.word;
+    document.getElementById('fcPhonetic').textContent = c.phonetic;
+    document.getElementById('fcTranslation').textContent = c.ru;
+    document.getElementById('fcTranslation').className = 'fc-translation';
+    document.getElementById('fcExample').innerHTML = c.example;
+    document.getElementById('fcExample').className = 'fc-example';
+    document.getElementById('btnReveal').style.display = 'inline-block';
+    document.getElementById('btnKnow').style.display = 'none';
+    document.getElementById('btnLater').style.display = 'none';
+}
+
+function revealCard() {
+    document.getElementById('fcTranslation').className = 'fc-translation show';
+    document.getElementById('fcExample').className = 'fc-example show';
+    document.getElementById('btnReveal').style.display = 'none';
+    document.getElementById('btnKnow').style.display = 'inline-block';
+    document.getElementById('btnLater').style.display = 'inline-block';
+}
+
+function markKnown() {
+    queue.splice(idx, 1);
+    if (!queue.length) { finishStudy(); return; }
+    if (idx >= queue.length) idx = 0;
+    showCard();
+}
+
+function markLater() {
+    const c = queue.splice(idx, 1)[0];
+    queue.push(c);
+    if (idx >= queue.length) idx = 0;
+    showCard();
+}
+
+function finishStudy() {
+    document.getElementById('flashcardInner').innerHTML = `
+        <div class="fc-done">
+            <div class="big">🎉</div>
+            <p style="color:var(--accent2);font-size:1.2em;margin-bottom:10px">Все слова изучены!</p>
+            <p>Попробуйте найти их в тексте песни — это лучший способ запомнить.</p>
+            <div style="margin-top:20px"><button class="fc-btn fc-close" onclick="closeModal()">Закрыть</button></div>
+        </div>
+    `;
+}
+
+function closeModal() {
+    document.getElementById('flashcardModal').classList.remove('visible');
+    document.getElementById('flashcardInner').innerHTML = originalModalHTML;
+}
+
+// ── TABS ─────────────────────────────────────────────────────────────────────
+function showTab(name, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    el.classList.add('active');
+}
+
+// ── LYRICS ───────────────────────────────────────────────────────────────────
+function applyLyrics() {
+    const raw = document.getElementById('lyricsPaste').value.trim();
+    if (!raw) return;
+
+    const keys = Object.keys(lyricsWords).sort((a, b) => b.length - a.length);
+    const escaped = keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(`\\b(${escaped.join('|')})\\b`, 'gi');
+
+    const verses = raw.split(/\n{2,}/);
+    const html = verses.map(verse => {
+        const lines = verse.split('\n').map(line => {
+            const annotated = line.replace(re, (match) => {
+                const key = match.toLowerCase();
+                const data = lyricsWords[key];
+                if (!data) return match;
+                const safe = key.replace(/'/g, "\\'");
+                return `<span class="lw" data-word="${key}" onclick="showTooltip(event,'${safe}')">${match}</span>`;
+            });
+            const isBg = line.trim().startsWith('(');
+            return `<div class="${isBg ? 'line-bg' : 'line'}">${annotated}</div>`;
+        }).join('');
+        return `<div class="verse">${lines}</div>`;
+    }).join('');
+
+    document.getElementById('lyricsWrap').innerHTML = html;
+    document.getElementById('lyricsWrap').style.display = 'block';
+    document.getElementById('lyricsPasteArea').style.display = 'none';
+}
+
+// ── TOOLTIP ───────────────────────────────────────────────────────────────────
+const tooltip = document.createElement('div');
+tooltip.className = 'tooltip';
+document.body.appendChild(tooltip);
+
+function showTooltip(e, wordKey) {
+    e.stopPropagation();
+    const data = lyricsWords[wordKey];
+    if (!data) return;
+
+    const vocabIdx = vocab.findIndex(v => v.word.toLowerCase() === wordKey.toLowerCase());
+    const addBtn = vocabIdx >= 0
+        ? `<span class="tt-add" onclick="addFromTooltip(${vocabIdx})" id="ttAdd">${selected.has(vocabIdx) ? '✓ В списке изучения' : '+ Добавить в изучение'}</span>`
+        : '';
+
+    tooltip.innerHTML = `
+        <div class="tt-word">${wordKey}</div>
+        <div class="tt-phonetic">${data.phonetic}</div>
+        <div class="tt-ru">${data.ru}</div>
+        ${addBtn}
+    `;
+    tooltip.classList.add('show');
+
+    const tw = 290, th = 130;
+    const left = Math.min(e.clientX + 12, window.innerWidth - tw - 16);
+    const top = e.clientY + 12 + th > window.innerHeight ? e.clientY - th - 12 : e.clientY + 12;
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+}
+
+function addFromTooltip(idx) {
+    selected.has(idx) ? selected.delete(idx) : selected.add(idx);
+    const el = document.getElementById('ttAdd');
+    if (el) el.textContent = selected.has(idx) ? '✓ В списке изучения' : '+ Добавить в изучение';
+    renderVocab();
+    updatePanel();
+}
+
+document.addEventListener('click', () => tooltip.classList.remove('show'));
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+const originalModalHTML = document.getElementById('flashcardInner').innerHTML;
+renderVocab();
+</script>
+</body>
+</html>
